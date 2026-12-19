@@ -495,26 +495,129 @@ section {
   font-size: 10px;
 }
 
-/* ===== Planshet va telefon ===== */
+/* ===== Burger tugma (faqat telefonda ko'rinadi) ===== */
+.header__burger {
+  display: none;
+  background: none;
+  border: none;
+  color: var(--text);
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+}
+
+/* ===== Katta planshet (1100px gacha) ===== */
+@media (max-width: 1100px) {
+  section { padding: 70px 5%; }
+
+  .header__nav { gap: 20px; }
+
+  .hero__content h1 { font-size: 52px; }
+
+  .section-title__bg { font-size: 64px; }
+
+  .promo { padding-left: 5%; gap: 40px; }
+  .compositions { gap: 40px; }
+
+  .gift-cards__list { gap: 16px; }
+  .gift-card { width: 220px; }
+  .gift-card--big { width: 250px; }
+}
+
+/* ===== Planshet (900px gacha) ===== */
 @media (max-width: 900px) {
-  section { padding: 60px 5%; }
+  .header__burger { display: block; }
 
-  .header__nav { display: none; }
+  .header__phone { display: none; }
 
-  .hero__content h1 { font-size: 40px; }
+  /* Menyu yopiq: yashirin. Ochiq: tepadan tushadigan panel */
+  .header__nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: var(--bg-dark);
+    padding: 10px 5% 20px;
+  }
+
+  .header__nav.header__nav--open { display: flex; }
+
+  .header__nav a {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .hero__content h1 { font-size: 42px; }
 
   .catalog__grid { grid-template-columns: repeat(2, 1fr); }
+  .catalog-card__img--tall { height: 300px; }
 
   .promo,
-  .compositions { flex-direction: column; padding-left: 5%; }
+  .compositions {
+    flex-direction: column;
+    align-items: stretch;
+    padding-left: 5%;
+  }
 
-  .promo__img { width: 100%; }
-  .compositions__main { width: 100%; height: 320px; }
+  .promo__text p { max-width: 100%; }
+  .promo__img { height: 280px; }
+  .compositions__main { height: 320px; }
 
-  .gift-cards__list { flex-direction: column; }
+  .gift-cards__list {
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .gift-card,
+  .gift-card--big { width: 100%; max-width: 300px; }
 
   .suppliers__row--3,
   .suppliers__row--4 { grid-template-columns: repeat(2, 1fr); }
 
-  .footer__nav { flex-wrap: wrap; }
+  .footer__nav {
+    flex-wrap: wrap;
+    gap: 12px 20px;
+  }
+}
+
+/* ===== Telefon (600px gacha) ===== */
+@media (max-width: 600px) {
+  section { padding: 50px 5%; }
+
+  .header { padding: 18px 5%; }
+
+  .hero { min-height: 500px; }
+  .hero__content h1 { font-size: 32px; margin-bottom: 28px; }
+
+  /* Hero'dagi yon elementlar telefonda ortiqcha */
+  .hero__socials,
+  .hero__scroll { display: none; }
+
+  .section-title { margin-bottom: 30px; }
+  .section-title h2 { font-size: 15px; }
+  .section-title__bg { font-size: 36px; }
+
+  .catalog__grid { grid-template-columns: 1fr; }
+  .catalog-card__img { height: 200px; }
+  .catalog-card__img--tall { height: 360px; }
+
+  .promo__text h2 { font-size: 24px; }
+  .promo__img { height: 220px; }
+
+  .compositions__info h2 { font-size: 22px; }
+  .compositions__main { height: 260px; }
+  .compositions__info .btn { margin-bottom: 30px; }
+
+  .suppliers__row--2 { grid-template-columns: 1fr; }
+  .suppliers__item,
+  .suppliers__row--2 .suppliers__item { height: 80px; }
+
+  .footer { margin: 30px 5% 0; }
+  .footer__nav {
+    flex-direction: column;
+    gap: 10px;
+  }
 }
